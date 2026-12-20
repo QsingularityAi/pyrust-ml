@@ -1,0 +1,5 @@
+@kernel
+def square(x: Read[f32], center: Read[f32], out: Write[f32]):
+    for i in range(len(out)):
+        delta = x[i] - center[i]
+        out[i] = delta * delta

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>PyRust ML · K-means playground</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101719;color:#f4f4ed;font:16px system-ui}
+main{max-width:900px;margin:5vh auto;padding:0 24px}
+header,footer,form{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{font:bold 15px monospace;letter-spacing:.08em;color:#8fe5c3;border-bottom:1px solid #354044;padding:16px 0}
+a{color:inherit}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.055em;margin:32px 0 8px}
+p,footer{color:#b5c5c5}form{justify-content:start;margin:26px 0 18px}
+select,button{border:1px solid #495759;border-radius:7px;background:#1c272b;color:inherit;font:inherit;padding:9px 14px}
+button{background:#96f1c6;color:#102422;font-weight:650;cursor:pointer;margin-left:auto}
+canvas{display:block;width:100%;border:1px solid #354044;border-radius:12px;background:#152023;cursor:crosshair;margin-bottom:16px}
+footer{font:14px monospace}output{color:#96f1c6}
+</style>
+<main>
+<header><span>⟐ PYRUST ML</span><a href="README.md">API guide ↗</a></header>
+<h1>K-means playground</h1>
+<p>Click the plot to add points. Change the cluster count to see how the centers move.</p>
+<form>
+<label>Clusters <select id="count"><option>2<option>3<option selected>4<option>5<option>6</select></label>
+<label>Backend <select id="engine"><option value="auto">Auto<option value="cpu">CPU · Wasm<option value="gpu">GPU · WebGPU</select></label>
+<button type="button">New sample</button>
+</form>
+<canvas width="1200" height="600" aria-label="Scatter plot of clustered samples and centers"></canvas>
+<footer><span>◆ Center &nbsp; • Sample</span><output aria-live="polite"></output></footer>
+</main>
+<script type="module">
+import {KMeans} from './index.mjs'
+const $ = s => document.querySelector(s)
+const canvas = $('canvas'), ctx = canvas.getContext('2d')
+const colors = ['#8af0be','#ff966e','#96b8ff','#ffcf6f','#db9eff','#6cdced']
+let points, revision = 0
+
+async function render() {
+  const id = ++revision
+  const model = new KMeans({nClusters:+$('#count').value,backend:$('#engine').value})
+  const start = performance.now()
+  $('output').value = 'Fitting…'
+  try {
+    const labels = await model.fitPredict(points)
+    if (revision !== id) return
+    const ms = performance.now()-start
+    ctx.clearRect(0,0,1200,600)
+    ctx.fillStyle = '#354448'
+    for (let x=20;x<1200;x+=40)
+      for (let y=20;y<600;y+=40) ctx.fillRect(x,y,2,2)
+    points.forEach(([x,y],i) => {
+      ctx.fillStyle = colors[labels[i]]
+      ctx.beginPath()
+      ctx.arc(x,y,4,0,2*Math.PI)
+      ctx.fill()
+    })
+    for (let i=0;i<model.nClusters;i++) {
+      ctx.save()
+      ctx.translate(...model.centers_.subarray(i*2,i*2+2))
+      ctx.rotate(Math.PI/4)
+      ctx.fillStyle = colors[i]
+      ctx.fillRect(-11,-11,22,22)
+      ctx.lineWidth = 5
+      ctx.strokeStyle = '#101719'
+      ctx.strokeRect(-11,-11,22,22)
+      ctx.restore()
+    }
+    $('output').value = `${points.length} samples · ${model.backend_.toUpperCase()} · ${model.n_iter_} iterations · ${ms.toFixed(2)} ms`
+  } catch(error) {
+    if (revision === id) $('output').value = error.message
+  }
+}
+function sample() {
+  const noise = () => Math.random()+Math.random()+Math.random()-1.5
+  points = [[240,180],[520,397],[774,189],[980,403]].flatMap(([x,y]) =>
+    Array.from({length:240},()=>[x+noise()*140,y+noise()*112]))
+  render()
+}
+canvas.onclick = e => {
+  points.push([e.offsetX*1200/canvas.clientWidth,e.offsetY*600/canvas.clientHeight])
+  render()
+}
+$('form').onchange = render
+$('button').onclick = sample
+sample()
+</script>
+</html>

@@ -1,0 +1,95 @@
+{
+  "controls": {
+    "singleFloatGPUms": 0.20199999995529652,
+    "pcaRowViewsMs": 0.34666666698952514,
+    "scalerRowViewsMs": 0.27833333301047486
+  },
+  "results": [
+    {
+      "name": "PCA",
+      "m": 512,
+      "backend": "cpu",
+      "sequential": 0.012500000069849193,
+      "reuse": 0.002812499995343387
+    },
+    {
+      "name": "PCA",
+      "m": 512,
+      "backend": "gpu",
+      "sequential": 0.21218749997206032,
+      "reuse": 0.18281250004656613,
+      "concurrent": 0.022187500027939677
+    },
+    {
+      "name": "PCA",
+      "m": 16384,
+      "backend": "cpu",
+      "sequential": 0.11166666634380817,
+      "reuse": 0.08999999985098839
+    },
+    {
+      "name": "PCA",
+      "m": 16384,
+      "backend": "gpu",
+      "sequential": 0.5316666662693024,
+      "reuse": 0.5016666669398546
+    },
+    {
+      "name": "StandardScaler",
+      "m": 512,
+      "backend": "cpu",
+      "sequential": 0.012812500004656613,
+      "reuse": 0.0024999999441206455
+    },
+    {
+      "name": "StandardScaler",
+      "m": 512,
+      "backend": "gpu",
+      "sequential": 0.21875,
+      "reuse": 0.1824999999953434,
+      "concurrent": 0.020312500069849193
+    },
+    {
+      "name": "StandardScaler",
+      "m": 16384,
+      "backend": "cpu",
+      "sequential": 0.14666666649281979,
+      "reuse": 0.08333333333333333
+    },
+    {
+      "name": "StandardScaler",
+      "m": 16384,
+      "backend": "gpu",
+      "sequential": 0.6800000003228585,
+      "reuse": 0.5166666669150194
+    },
+    {
+      "name": "LinearRegression",
+      "m": 512,
+      "backend": "gpu",
+      "sequential": 0.21218749997206032,
+      "concurrent": 0.03375000006053597
+    },
+    {
+      "name": "LogisticRegression",
+      "m": 512,
+      "backend": "gpu",
+      "sequential": 0.1856249999254942,
+      "concurrent": 0.030312499962747097
+    },
+    {
+      "name": "LinearSVC",
+      "m": 512,
+      "backend": "gpu",
+      "sequential": 0.18312499998137355,
+      "concurrent": 0.03531249996740371
+    },
+    {
+      "name": "RandomForestRegressor",
+      "m": 512,
+      "backend": "gpu",
+      "sequential": 0.2831250000745058,
+      "concurrent": 0.052187500055879354
+    }
+  ]
+}

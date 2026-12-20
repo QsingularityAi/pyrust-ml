@@ -1,0 +1,262 @@
+$ python ml/large_bench.py --small --native
+scikit-learn 1.10.0
+Chromium 161.0.8219.4 [12, True]
+LinearRegression sklearn [0.25354, 0.039, 1.0] cpu [0.065, 0.02, 1.0] gpu [0.71, 0.315, 1.0] native [0.05771, 0.01713, 1.0] browser_auto [0.045, 0.02, 1.0] node_auto [0.05329, 0.02563, 1.0]
+LogisticRegression sklearn [0.9575, 0.06871, 0.98828] cpu [0.41, 0.015, 0.98047] gpu [2.185, 0.505, 0.98047] native [0.3435, 0.03787, 0.98047] browser_auto [0.385, 0.015, 0.98047] node_auto [0.34763, 0.02179, 0.98047]
+LinearSVC sklearn [0.48954, 0.06025, 0.99219] cpu [0.125, 0.015, 0.96875] gpu [1.97, 0.275, 0.96875] native [0.26437, 0.02467, 0.96875] browser_auto [0.135, 0.02, 0.96875] node_auto [0.2795, 0.0215, 0.96875]
+DecisionTreeClassifier sklearn [1.97758, 0.06712, 0.91992] cpu [0.74, 0.045, 0.91992] gpu [0.96, 0.54, 0.91992] native [0.49483, 0.04192, 0.91992] browser_auto [0.205, 0.035, 0.91992] node_auto [0.43058, 0.04354, 0.91992]
+DecisionTreeRegressor sklearn [2.11913, 0.06154, 0.93772] cpu [0.965, 0.03, 0.93978] gpu [1.05, 0.54, 0.93978] native [1.47829, 0.03438, 0.93978] browser_auto [0.48, 0.035, 0.93978] node_auto [1.113, 0.04879, 0.93978]
+RandomForestClassifier sklearn [10.46817, 0.65579, 0.93945] cpu [1.84, 0.46, 0.92578] gpu [2.235, 0.895, 0.92578] native [3.53696, 0.38204, 0.92578] browser_auto [1.795, 0.45, 0.92578] node_auto [2.59412, 0.41354, 0.92578]
+RandomForestRegressor sklearn [21.15021, 0.79171, 0.97548] cpu [6.795, 0.325, 0.97201] gpu [7.44, 0.77, 0.97201] native [9.14425, 0.24571, 0.97201] browser_auto [6.9, 0.33, 0.97201] node_auto [8.77975, 0.25671, 0.97201]
+GradientBoostingClassifier sklearn [21.52287, 0.19608, 0.91992] cpu [2.055, 0.105, 0.89258] gpu [2.51, 0.62, 0.89258] native [3.051, 0.09925, 0.89258] browser_auto [2.085, 0.115, 0.89258] node_auto [2.6645, 0.11242, 0.89258]
+GradientBoostingRegressor sklearn [21.22942, 0.22187, 0.9073] cpu [2.105, 0.1, 0.90415] gpu [2.54, 0.665, 0.90415] native [2.64592, 0.08512, 0.90415] browser_auto [2.085, 0.09, 0.90415] node_auto [2.55279, 0.09038, 0.90415]
+KNeighborsClassifier sklearn [0.30738, 1.24883, 0.81641] cpu [0.02, 0.365, 0.81641] gpu [0.015, 0.68, 0.81641] native [0.03608, 0.38479, 0.81641] browser_auto [0.025, 0.305, 0.81641] node_auto [0.03496, 0.36971, 0.81641]
+KNeighborsRegressor sklearn [0.20558, 0.89113, 0.74809] cpu [0.01, 0.285, 0.74809] gpu [0.01, 0.96, 0.74809] native [0.03279, 0.38963, 0.74809] browser_auto [0.015, 0.355, 0.74809] node_auto [0.04446, 0.32746, 0.74809]
+GaussianNB sklearn [0.30983, 0.07408, 0.91406] cpu [0.055, 0.025, 0.91406] gpu [0.69, 0.26, 0.91406] native [0.04896, 0.03204, 0.91406] browser_auto [0.05, 0.025, 0.91406] node_auto [0.05738, 0.10925, 0.91406]
+StandardScaler cpu flat ms 0.004999998956918716
+StandardScaler gpu flat ms 0.25500000081956387
+StandardScaler auto flat ms 0.004999998956918716
+StandardScaler matrix ms 0.009999999776482582 0.2599999997764826 0.008124999999999716
+StandardScaler sklearn [0.20771, 0.06062, 0.0] cpu [0.01, 0.03, 0.0] gpu [0.345, 0.65, 0.0] native [0.01538, 0.06092, 0.0] browser_auto [0.01, 0.02, 0.0] node_auto [0.01196, 0.03088, 0.0]
+PCA cpu flat ms 0.005000000819563866
+PCA gpu flat ms 0.24000000022351742
+PCA auto flat ms 0.009999999776482582
+PCA matrix ms 0.005000000819563866 0.4150000009685755 0.0067500000000038085
+PCA sklearn [0.12946, 0.04367, 0.0] cpu [0.105, 0.015, 0.0] gpu [0.355, 0.27, 0.0] native [0.03688, 0.03237, 0.0] browser_auto [0.02, 0.015, 0.0] node_auto [0.03329, 0.03642, 0.0]
+DBSCAN sklearn [0.82613, '-', 1.0] cpu [0.58, '-', 1.0] gpu [0.835, '-', 1.0] native [0.28317, '-', 1.0] browser_auto [0.53, '-', 1.0] node_auto [0.23579, '-', 1.0]
+AgglomerativeClustering sklearn [0.74858, '-', 1.0] cpu [0.55, '-', 1.0] gpu [5.68, '-', 1.0] native [0.55446, '-', 1.0] browser_auto [0.545, '-', 1.0] node_auto [0.55808, '-', 1.0]
+
+$ python ml/large_bench.py --native
+scikit-learn 1.10.0
+Chromium 161.0.8219.4 [12, True]
+LinearRegression sklearn [7.93804, 0.18187, 1.0] cpu [2.3, 0.09, 1.0] gpu [2.435, 0.895, 1.0] native [1.89562, 0.05296, 1.0] browser_auto [2.09, 0.11, 1.0] node_auto [1.97513, 0.05254, 1.0]
+LogisticRegression sklearn [19.06842, 0.21779, 0.99884] cpu [16.415, 0.075, 0.99756] gpu [5.56, 1.055, 0.99756] native [13.60333, 0.10325, 0.99756] browser_auto [8.085, 0.095, 0.99756] node_auto [14.22046, 0.10054, 0.99756]
+LinearSVC sklearn [30.78779, 0.502, 0.9989] cpu [13.5, 0.09, 0.99493] gpu [6.53, 0.635, 0.99493] native [14.34367, 0.08742, 0.99493] browser_auto [8.18, 0.095, 0.99493] node_auto [13.13246, 0.10133, 0.99493]
+DecisionTreeClassifier sklearn [446.17896, 0.95071, 0.96887] cpu [25.39, 0.61, 0.97119] gpu [21.39, 1.075, 0.97119] native [16.57542, 0.33979, 0.97119] browser_auto [21.915, 0.445, 0.97119] node_auto [16.89229, 0.33167, 0.97119]
+DecisionTreeRegressor sklearn [411.76838, 1.04904, 0.96672] cpu [27.85, 0.385, 0.96735] gpu [24.625, 1.245, 0.96735] native [17.50846, 0.26533, 0.96735] browser_auto [25.08, 0.44, 0.96735] node_auto [17.41167, 0.25679, 0.96735]
+RandomForestClassifier sklearn [1161.29075, 10.31608, 0.95734] cpu [150.09, 2.145, 0.94647] gpu [147.22, 1.585, 0.94647] native [114.76475, 1.39604, 0.94647] browser_auto [147.46, 1.395, 0.94647] node_auto [114.15837, 1.47833, 0.94647]
+RandomForestRegressor sklearn [3883.51612, 13.4095, 0.98433] cpu [361.335, 2.28, 0.98454] gpu [362.605, 1.78, 0.98454] native [253.66054, 0.98496, 0.98454] browser_auto [365.015, 2.085, 0.98454] node_auto [260.97804, 1.41496, 0.98454]
+GradientBoostingClassifier sklearn [3842.24971, 4.13, 0.93195] cpu [197.615, 1.35, 0.91052] gpu [198.865, 1.555, 0.91052] native [149.61629, 0.53833, 0.91052] browser_auto [195.11, 1.105, 0.91052] node_auto [148.37362, 0.55912, 0.91052]
+GradientBoostingRegressor sklearn [3850.97696, 3.80733, 0.9074] cpu [201.17, 0.92, 0.90727] gpu [206.125, 1.475, 0.90727] native [143.544, 0.50362, 0.90727] browser_auto [209.67, 0.99, 0.90727] node_auto [153.93813, 0.61046, 0.90727]
+KNeighborsClassifier sklearn [0.64975, 11.76354, 0.84326] cpu [0.2, 6.215, 0.84326] gpu [0.2, 10.255, 0.84326] native [0.18504, 5.16225, 0.84326] browser_auto [0.185, 6.085, 0.84326] node_auto [0.1985, 5.65421, 0.84326]
+KNeighborsRegressor sklearn [0.21525, 11.6795, 0.76089] cpu [0.145, 6.165, 0.76089] gpu [0.145, 8.41, 0.76089] native [0.13733, 5.53587, 0.76089] browser_auto [0.15, 6.295, 0.76089] node_auto [0.11246, 5.05033, 0.76089]
+GaussianNB sklearn [4.33858, 0.95175, 0.93304] cpu [2.035, 0.535, 0.93304] gpu [3.315, 0.925, 0.93304] native [1.86733, 0.79125, 0.93304] browser_auto [1.975, 0.525, 0.93304] node_auto [1.82033, 0.77375, 0.93304]
+StandardScaler cpu flat ms 0.13499999977648258
+StandardScaler gpu flat ms 1.0549999997019768
+StandardScaler auto flat ms 0.17999999970197678
+StandardScaler matrix ms 0.15000000037252903 0.7799999993294477 0.13654099999999403
+StandardScaler sklearn [3.603, 0.26471, 0.0] cpu [0.63, 0.145, 0.0] gpu [2.05, 0.955, 0.0] native [0.64283, 0.18625, 0.0] browser_auto [0.63, 0.16, 0.0] node_auto [0.62013, 0.21729, 0.0]
+PCA cpu flat ms 0.10999999940395355
+PCA gpu flat ms 0.8800000008195639
+PCA auto flat ms 0.11499999836087227
+PCA matrix ms 0.10999999940395355 0.5949999988079071 0.07270900000000324
+PCA sklearn [0.71933, 0.19446, 0.0] cpu [0.57, 0.11, 0.0] gpu [1.33, 0.91, 0.0] native [0.45433, 0.12075, 0.0] browser_auto [0.475, 0.11, 0.0] node_auto [0.37188, 0.11013, 0.0]
+DBSCAN sklearn [57.55988, '-', 1.0] cpu [35.525, '-', 1.0] gpu [23.565, '-', 1.0] native [15.34983, '-', 1.0] browser_auto [23.155, '-', 1.0] node_auto [15.51354, '-', 1.0]
+AgglomerativeClustering sklearn [114.55912, '-', 1.0] cpu [102.29, '-', 1.0] gpu [19.99, '-', 1.0] native [69.32454, '-', 1.0] browser_auto [17.835, '-', 1.0] node_auto [67.35242, '-', 1.0]
+
+$ python ml/centroid_bench.py
+Chromium 161.0.8219.4 [12, True]
+{'name': 'KMeans', 'n': 1024, 'm': 512, 'd': 8, 'sklearn': [0.555209000594914, 0.14287500016507693, 1.0], 'cpu': [0.10500000044703484, 0.02500000037252903, 1.0], 'gpu': [0.5899999998509884, 0.29500000178813934, 1.0], 'native': [0.04691700000000054, 0.008417000000001451, 1.0], 'browser_auto_route': ['cpu', 'cpu'], 'browser_auto': [0.06999999843537807, 0.020000001415610313, 1.0], 'node_auto_route': ['native', 'native'], 'node_auto': [0.05504200000000026, 0.011166000000002896, 1.0]}
+{'name': 'NearestCentroid', 'n': 1024, 'm': 512, 'd': 8, 'sklearn': [0.6107919980422594, 0.4918750018987339, 1.0], 'cpu': [0.12999999895691872, 0.020000001415610313, 1.0], 'gpu': [0.10500000044703484, 0.26500000059604645, 1.0], 'native': [0.12737500000000068, 0.03629099999999852, 1.0], 'browser_auto_route': ['cpu', 'cpu'], 'browser_auto': [0.11500000022351742, 0.02500000037252903, 1.0], 'node_auto_route': ['native', 'native'], 'node_auto': [0.12199999999999989, 0.0309169999999952, 1.0]}
+{'name': 'KMeans', 'n': 65536, 'm': 16384, 'd': 32, 'sklearn': [5.162500001461012, 0.5040420001023449, 1.0], 'cpu': [2.2700000014156103, 0.19500000029802322, 1.0], 'gpu': [3.8549999985843897, 1.2599999997764826, 1.0], 'native': [2.601292000000001, 0.17083399999999926, 1.0], 'browser_auto_route': ['cpu', 'cpu'], 'browser_auto': [2.0099999997764826, 0.18500000052154064, 1.0], 'node_auto_route': ['native', 'native'], 'node_auto': [2.543750000000003, 0.17337499999999295, 1.0]}
+{'name': 'NearestCentroid', 'n': 65536, 'm': 16384, 'd': 32, 'sklearn': [12.472416001401143, 1.2934589976794086, 1.0], 'cpu': [6.925000000745058, 0.34999999962747097, 1.0], 'gpu': [6.474999999627471, 1.375, 1.0], 'native': [7.978999999999999, 0.3888330000000053, 1.0], 'browser_auto_route': ['cpu', 'cpu'], 'browser_auto': [6.9849999994039536, 0.8100000005215406, 1.0], 'node_auto_route': ['native', 'native'], 'node_auto': [7.982292000000001, 0.38641699999999446, 1.0]}
+
+$ python ml/booster_bench.py --small --native
+Chromium 161.0.8219.4 [12, True]
+xgboost binary reference training+export 614.298
+native 0.214
+cpu 0.255 max error 0 via cpu
+gpu 0.71 max error 0 via gpu
+auto 0.22 max error 0 via cpu
+pyrust-native 0.097 max error 0.0
+node-auto 0.108 max error 0.0 via native
+xgboost regression reference training+export 40.535
+native 0.256
+cpu 0.185 max error 6.69814453235773e-07 via cpu
+gpu 0.48 max error 0.0 via gpu
+auto 0.185 max error 6.69814453235773e-07 via cpu
+pyrust-native 0.086 max error 6.69814453235773e-07
+node-auto 0.103 max error 6.69814453235773e-07 via native
+catboost binary reference training+export 384.771
+native 0.387
+cpu 0.21 max error 0 via cpu
+gpu 0.655 max error 0 via gpu
+auto 0.185 max error 0 via cpu
+pyrust-native 0.119 max error 0.0
+node-auto 0.13 max error 0.0 via native
+catboost regression reference training+export 9.812
+native 0.197
+cpu 0.185 max error 0.0 via cpu
+gpu 0.67 max error 6.592978638586544e-07 via gpu
+auto 0.19 max error 0.0 via cpu
+pyrust-native 0.138 max error 0.0
+node-auto 0.158 max error 0.0 via native
+lightgbm binary reference training+export 109.773
+native 0.101
+cpu 0.225 max error 0 via cpu
+gpu 0.67 max error 0 via gpu
+auto 0.185 max error 0 via cpu
+pyrust-native 0.134 max error 0.0
+node-auto 0.092 max error 0.0 via native
+lightgbm regression reference training+export 54.938
+native 0.111
+cpu 0.19 max error 0.0 via cpu
+gpu 0.69 max error 9.080057505883588e-07 via gpu
+auto 0.185 max error 0.0 via cpu
+pyrust-native 0.13 max error 0.0
+node-auto 0.133 max error 0.0 via native
+
+$ python ml/booster_bench.py --native
+Chromium 161.0.8219.4 [12, True]
+xgboost binary reference training+export 629.087
+native 0.655
+cpu 0.995 max error 0 via cpu
+gpu 2.175 max error 0 via gpu
+auto 0.985 max error 0 via cpu
+pyrust-native 0.625 max error 0.0
+node-auto 0.748 max error 0.0 via native
+xgboost regression reference training+export 59.484
+native 0.526
+cpu 0.965 max error 1.306655077470964e-06 via cpu
+gpu 1.26 max error 0.0 via gpu
+auto 0.91 max error 1.306655077470964e-06 via cpu
+pyrust-native 0.615 max error 1.306655077470964e-06
+node-auto 0.678 max error 1.306655077470964e-06 via native
+catboost binary reference training+export 280.968
+native 2.179
+cpu 0.875 max error 0 via cpu
+gpu 1.23 max error 0 via gpu
+auto 0.87 max error 0 via cpu
+pyrust-native 0.621 max error 0.0
+node-auto 0.764 max error 0.0 via native
+catboost regression reference training+export 53.637
+native 0.712
+cpu 0.935 max error 0.0 via cpu
+gpu 1.25 max error 9.090811565748425e-07 via gpu
+auto 0.98 max error 0.0 via cpu
+pyrust-native 0.62 max error 0.0
+node-auto 0.634 max error 0.0 via native
+lightgbm binary reference training+export 129.818
+native 1.07
+cpu 0.885 max error 0 via cpu
+gpu 1.28 max error 0 via gpu
+auto 0.875 max error 0 via cpu
+pyrust-native 0.602 max error 0.0
+node-auto 0.757 max error 0.0 via native
+lightgbm regression reference training+export 105.024
+native 1.094
+cpu 0.9 max error 0.0 via cpu
+gpu 1.205 max error 1.0355809321183074e-06 via gpu
+auto 0.905 max error 0.0 via cpu
+pyrust-native 0.609 max error 0.0
+node-auto 0.625 max error 0.0 via native
+
+$ python ml/suite_bench.py
+Chromium 161.0.8219.4 [12, True]
+model | python fit/predict | browser fit/predict | python/browser quality
+LinearRegression 0.258 0.04 0.09 0.035 1.0 1.0
+LogisticRegression 0.809 0.07 0.485 0.025 0.9961 0.9824
+LinearSVC 0.446 0.063 0.15 0.03 0.9961 0.9746
+DecisionTreeClassifier 1.87 0.06 0.5 0.05 0.9316 0.9375
+DecisionTreeRegressor 2.169 0.067 0.965 0.04 0.9367 0.941
+RandomForestClassifier 10.783 0.683 2.225 0.545 0.9297 0.9199
+RandomForestRegressor 21.806 0.813 8.8 0.36 0.9693 0.974
+GradientBoostingClassifier 21.705 0.183 2.89 0.12 0.9219 0.9082
+GradientBoostingRegressor 21.322 0.223 2.71 0.11 0.8981 0.9022
+KNeighborsClassifier 0.285 1.63 0.045 0.335 0.8867 0.8867
+KNeighborsRegressor 0.195 1.335 0.02 0.285 0.846 0.846
+GaussianNB 0.295 0.073 0.08 0.035 0.9355 0.9355
+DBSCAN 0.975 - 0.88 - 1.0
+AgglomerativeClustering 0.68 - 0.52 - 1.0
+PCA 0.137 0.046 0.12 0.025 max error 1.6689300537109375e-06
+xgboost binary cold fit+export 52.96 native/browser predict 0.231 0.3 max error 0.0
+xgboost regression cold fit+export 39.47 native/browser predict 0.248 0.31 max error 1.9559551871495273e-06
+lightgbm binary cold fit+export 292.0 native/browser predict 0.118 0.285 max error 0.0
+lightgbm regression cold fit+export 53.18 native/browser predict 0.106 0.28 max error 0.0
+catboost binary cold fit+export 78.44 native/browser predict 0.257 0.235 max error 0.0
+catboost regression cold fit+export 9.14 native/browser predict 0.22 0.235 max error 0.0
+
+$ python ml/kmeans_bench.py --native
+scikit-learn 1.10.0
+Chromium 161.0.8219.4 [12, True]
+center scale 3
+65536 32 16 sklearn 5.057083002611762 0.8477920018776786 iterations 2
+cpu 1.9550000000745058 0.6200000010430813 1 prepared 0.4150000009685755 differences 0
+gpu 3.25 1.4949999991804361 1 prepared 0.5150000005960464 differences 0
+native 2.4123749999999973 0.5417499999999933 1 prepared 0.5203329999999937 differences 0
+center scale 3
+65536 64 64 sklearn 8.304375001898734 1.8807079977705143 iterations 2
+cpu 4.044999999925494 1.3300000000745058 1 prepared 0.900000000372529 differences 0
+gpu 8.379999998956919 3.474999999627471 1 prepared 0.9649999998509884 differences 0
+native 5.010416000000021 1.2468330000000094 1 prepared 1.2198329999999942 differences 0
+center scale 3
+262144 64 64 sklearn 29.146624998247717 6.092957999499049 iterations 2
+cpu 14.970000000670552 4.844999998807907 1 prepared 3.474999999627471 differences 0
+gpu 18.91000000014901 9.455000000074506 1 prepared 1.700000001117587 differences 0
+native 19.24766699999998 4.751833000000033 1 prepared 4.710250000000087 differences 0
+center scale 3
+65536 64 128 sklearn 10.536707999563077 2.6684580006985925 iterations 2
+cpu 8.735000001266599 1.8049999997019768 1 prepared 1.4649999998509884 differences 0
+gpu 10.679999999701977 3.675000000745058 1 prepared 1.5400000009685755 differences 0
+native 9.540125000000018 1.7580409999999915 1 prepared 1.7394999999999925 differences 0
+center scale 3
+65536 64 256 sklearn 18.071999998937827 5.356250003387686 iterations 2
+cpu 14.165000000968575 3.1950000002980232 1 prepared 2.7900000009685755 differences 0
+gpu 8.105000000447035 2.6850000005215406 1 prepared 0.8650000002235174 differences 0
+native 13.90424999999999 2.8260830000000112 1 prepared 2.823750000000018 differences 0
+center scale 0.8
+65536 32 16 sklearn 8.809375001874287 0.869208000949584 iterations 8
+cpu 7.279999999329448 0.8799999989569187 7 prepared 0.6549999993294477 differences 0
+gpu 7.330000000074506 1.5549999997019768 7 prepared 0.5 differences 0
+native 13.020499999999998 0.8389999999999986 7 prepared 0.8446249999999793 differences 0
+
+$ python ml/bench.py --native
+Chromium 161.0.8219.4 sklearn 1.10.0
+cores, isolated [12, True]
+GPU adapter ['apple', 'metal-3', False]
+960 samples · CPU · 23 iterations · 0.36 ms
+cpu tests passed
+960 samples · GPU · 23 iterations · 9.46 ms
+gpu tests passed
+1024 8 4 sklearn ms 0.359
+cpu {'ms': 0.017500000012417635, 'mismatches': []}
+gpu {'ms': 0.2631666666517655, 'mismatches': []}
+native {'ms': 0.012462499999999939, 'mismatches': []}
+65536 32 16 sklearn ms 3.025
+cpu {'ms': 0.9399999994784594, 'mismatches': []}
+gpu {'ms': 1.6400000005960464, 'mismatches': []}
+native {'ms': 1.02662500000001, 'mismatches': []}
+65536 64 64 sklearn ms 6.751
+cpu {'ms': 2.9049999993294477, 'mismatches': []}
+gpu {'ms': 5.095000000670552, 'mismatches': []}
+native {'ms': 3.245915999999994, 'mismatches': []}
+262144 64 64 sklearn ms 26.704
+cpu {'ms': 11.605000000447035, 'mismatches': []}
+gpu {'ms': 10.084999999031425, 'mismatches': []}
+native {'ms': 12.667416000000003, 'mismatches': []}
+
+$ python ml/transform_bench.py
+Chromium 161.0.8219.4 [12, True]
+{'model': 'PCA', 'training': 1024, 'queries': 512, 'features': 8, 'repeats': 20, 'sklearn': 0.03258124997955747, 'cpu': 0.012249999959021807, 'cpu_error': 1.430511474609375e-06, 'gpu': 0.21124999998137356, 'gpu_error': 9.5367431640625e-07, 'auto': 0.0125, 'auto_error': 1.430511474609375e-06, 'eager': 0.012750000040978194, 'default_read': 0.020250000059604645, 'eager_read': 0.02000000001862645}
+{'model': 'StandardScaler', 'training': 1024, 'queries': 512, 'features': 8, 'repeats': 20, 'sklearn': 0.03631249983300222, 'cpu': 0.012000000011175871, 'cpu_error': 2.384185791015625e-07, 'gpu': 0.2137499999254942, 'gpu_error': 4.76837158203125e-07, 'auto': 0.013250000029802322, 'auto_error': 2.384185791015625e-07, 'eager': 0.013750000018626451, 'default_read': 0.030500000063329934, 'eager_read': 0.03049999997019768}
+{'model': 'PCA', 'training': 65536, 'queries': 16384, 'features': 16, 'repeats': 3, 'sklearn': 0.1370416660696113, 'cpu': 0.10833333308498065, 'cpu_error': 2.86102294921875e-06, 'gpu': 0.526666666691502, 'gpu_error': 3.814697265625e-06, 'auto': 0.1133333332836628, 'auto_error': 2.86102294921875e-06, 'eager': 0.3150000000993411, 'default_read': 0.9766666665673256, 'eager_read': 0.5349999995281299}
+{'model': 'StandardScaler', 'training': 65536, 'queries': 16384, 'features': 16, 'repeats': 3, 'sklearn': 0.18751366587821394, 'cpu': 0.13999999997516474, 'cpu_error': 4.76837158203125e-07, 'gpu': 0.6933333333581686, 'gpu_error': 4.76837158203125e-07, 'auto': 0.14333333323399225, 'auto_error': 4.76837158203125e-07, 'eager': 0.3883333330353101, 'default_read': 0.948333332935969, 'eager_read': 0.6116666663438082}
+
+$ python ml/native_bench.py
+Chromium 161.0.8219.4 [12, True]
+{'model': 'PCA', 'queries': 512, 'features': 8, 'sklearn': 0.05067704987595789, 'native': 0.003499999911582563, 'error': 1.430511474609375e-06}
+{'model': 'StandardScaler', 'queries': 512, 'features': 8, 'sklearn': 0.040425000042887405, 'native': 0.0026687499484978616, 'error': 2.384185791015625e-07}
+{'model': 'PCA', 'queries': 16384, 'features': 16, 'sklearn': 0.13559699921946353, 'native': 0.06502766700577922, 'error': 2.86102294921875e-06}
+{'model': 'StandardScaler', 'queries': 16384, 'features': 16, 'sklearn': 0.18995833427955708, 'native': 0.07084733321486662, 'error': 4.76837158203125e-07}
+{'model': 'PCA', 'queries': 37, 'features': 7, 'sklearn': 0.02639579997776309, 'native': 0.0015021001672721468, 'error': 9.5367431640625e-07}
+{'model': 'StandardScaler', 'queries': 37, 'features': 7, 'sklearn': 0.03022500004590256, 'native': 0.0014020999515196308, 'error': 2.384185791015625e-07}
+
+$ python ml/browser_parity.py /path/to/previous/ml
+LinearRegression exact 512 / 512, max absolute change 0.0
+LogisticRegression exact 512 / 512, max absolute change 0
+LinearSVC exact 512 / 512, max absolute change 0
+DecisionTreeRegressor exact 512 / 512, max absolute change 0.0
+GradientBoostingClassifier exact 512 / 512, max absolute change 0
+GaussianNB exact 512 / 512, max absolute change 0
+StandardScaler bitwise identical default values 262144
+PCA bitwise identical default values 32768

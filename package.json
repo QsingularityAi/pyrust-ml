@@ -1,0 +1,22 @@
+{
+  "name": "pyrust-ml",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Browser and Node.js machine learning with WebAssembly SIMD, WebGPU and optional Apple Silicon acceleration",
+  "type": "module",
+  "exports": "./ml/index.mjs",
+  "repository": {"type": "git", "url": "git+https://github.com/QsingularityAi/pyrust-ml.git"},
+  "bugs": "https://github.com/QsingularityAi/pyrust-ml/issues",
+  "engines": {"node": ">=22.3"},
+  "scripts": {
+    "start": "node ml/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node ml/check.mjs",
+    "test:native": "node ml/native_test.mjs",
+    "build": "node ml/build.mjs",
+    "build:native": "node ml/build.mjs --native",
+    "report": "node ml/report.mjs",
+    "example": "node examples/classify.mjs"
+  },
+  "files": ["ml/*.mjs", "ml/*.wasm", "ml/*.pyr", "ml/*.c", "ml/*.h", "ml/*.html", "ml/*.md", "ml/*results.json", "ml/transform-baseline.json", "ml/results.txt", "examples", "tests"]
+}

@@ -1,0 +1,4 @@
+@kernel
+def residual(target: Read[f32], prediction: Read[f32], out: Write[f32]):
+    for i in range(len(out)):
+        out[i] = target[i] - prediction[i]

@@ -1,0 +1,4 @@
+@kernel
+def product(x: Read[f32], weight: Read[f32], out: Write[f32]):
+    for i in range(len(out)):
+        out[i] = x[i] * weight[i]

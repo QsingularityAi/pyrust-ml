@@ -1,0 +1,50 @@
+[
+  {
+    "model": "PCA",
+    "queries": 512,
+    "features": 8,
+    "sklearn": 0.05067704987595789,
+    "native": 0.003499999911582563,
+    "error": 1.430511474609375e-06
+  },
+  {
+    "model": "StandardScaler",
+    "queries": 512,
+    "features": 8,
+    "sklearn": 0.040425000042887405,
+    "native": 0.0026687499484978616,
+    "error": 2.384185791015625e-07
+  },
+  {
+    "model": "PCA",
+    "queries": 16384,
+    "features": 16,
+    "sklearn": 0.13559699921946353,
+    "native": 0.06502766700577922,
+    "error": 2.86102294921875e-06
+  },
+  {
+    "model": "StandardScaler",
+    "queries": 16384,
+    "features": 16,
+    "sklearn": 0.18995833427955708,
+    "native": 0.07084733321486662,
+    "error": 4.76837158203125e-07
+  },
+  {
+    "model": "PCA",
+    "queries": 37,
+    "features": 7,
+    "sklearn": 0.02639579997776309,
+    "native": 0.0015021001672721468,
+    "error": 9.5367431640625e-07
+  },
+  {
+    "model": "StandardScaler",
+    "queries": 37,
+    "features": 7,
+    "sklearn": 0.03022500004590256,
+    "native": 0.0014020999515196308,
+    "error": 2.384185791015625e-07
+  }
+]

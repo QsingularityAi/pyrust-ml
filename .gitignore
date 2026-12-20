@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+*.node
+*.dylib
+*.tgz
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+coverage/
