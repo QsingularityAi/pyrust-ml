@@ -34,3 +34,16 @@ Use a clean branch. To also compare the previous version's predictions,
 pass the path to its benchmarks directory as the only argument to run_all.py.
 The original recorded commands use the earlier ml/ directory layout.
 See [the report](../ml/BENCHMARKS.md) for timings and methodology.
+
+## GaussianNB release comparison
+
+On ARM64 macOS, build the native addon in both the current checkout and
+a separate checkout of v0.1.0. Then run the following from this checkout.
+
+```sh
+python benchmarks/gaussian_parity.py /path/to/v0.1.0
+```
+
+This compares every binary prediction for both fixture sizes and reports
+the median of seven fresh Node processes per build. These additional
+timings are independent of the main 68 comparisons.

@@ -67,3 +67,26 @@ console.log('Native pipeline, multiclass and boundary checks passed')
 await (await import('./matrix_test.mjs')).testMatrix('native')
 console.log('Native dense matrices passed')
 await (await import('./auto_test.mjs')).testAuto()
+
+// Compare each NEON block and the scalar remainder to an independent
+// score calculation, including odd widths, offsets and exact ties.
+for(const d of [1,3,7,8,16,31]) {
+  const n=67
+  const x=Float32Array.from({length:n*d+1},(_,i)=>Math.sin(i*i/37)).subarray(1)
+  const p=Float32Array.from({length:2+4*d},(_,i)=>0.7+Math.cos(i)/2)
+  const reference=Array.from({length:n},(_,i)=>{
+    const scores=[p[0],p[1]]
+    for(let c=0;c<2;c++) for(let j=0;j<d;j++) {
+      const h=2+c*d+j,delta=x[i*d+j]-p[h]
+      scores[c]-=delta*delta*p[h+2*d]
+    }
+    return Number(scores[1]>scores[0])
+  })
+  for(const rows of [1,2,3,4,5,66,67]) {
+    const ids=native('bayes',x.subarray(0,rows*d),d,p,2)
+    assert.deepEqual(Array.from(ids),reference.slice(0,rows))
+  }
+  assert.ok(native('bayes',x,d,p.fill(1),2).every(id=>id===0))
+  assert.throws(()=>native('bayes',x,d,p.subarray(1),2),RangeError)
+}
+console.log('GaussianNB SIMD, ties and scalar tails passed')

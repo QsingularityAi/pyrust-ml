@@ -74,13 +74,29 @@ Matrix mode changes the two transform outputs to contiguous storage. The
 other measurements are shared. Each matrix value was checked against its
 corresponding default row value. The selector does not change the output format.
 
+### GaussianNB on Node ARM64
+
+Auto used native prediction. The following times include input validation
+and label construction. The speedup compares the current Node Auto median
+with scikit-learn in the same run. The previous release column is a separate
+historical run. Short calls can vary significantly between processes.
+
+| Queries | Features | Previous Node Auto ms | Node Auto ms | sklearn ms | Speedup | Node accuracy | sklearn accuracy |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+`
+for(const [i,r] of autoRows.entries()) {
+  if(r.name!=='GaussianNB') continue
+  md+=row([r.m,r.d,f(prior[i].node_auto[1]),f(r.node_auto[1]),f(r.sklearn[1]),
+    (r.sklearn[1]/r.node_auto[1]).toFixed(2)+'×',r.node_auto[2].toFixed(6),r.sklearn[2].toFixed(6)])
+}
+md+=`
 ### Repeated default transforms on one fitted model
 
 Each time below is the median call time in milliseconds for 16,384 rows
 with 16 input features. Each model was fitted once. The test used three
 warmup rounds and eleven measured rounds of three calls on the same
-batch. Auto ran in Chromium. The previous release created every row
-view before returning. Both releases compute every number on every call.
+batch. Auto ran in Chromium. Both builds create large row views on demand
+and compute every number on every call.
 
 | Estimator | Previous auto | Current auto | sklearn | Speedup | Maximum absolute error vs sklearn |
 |---|---:|---:|---:|---:|---:|

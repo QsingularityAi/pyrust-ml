@@ -22,6 +22,10 @@ Open [the local playground](http://127.0.0.1:8082/). The server sets
 the isolation headers required for parallel Wasm workers. For local Node
 usage, run `npm run example` in a second terminal.
 
+For Apple Silicon, the [macOS ARM64 release archive](https://github.com/QsingularityAi/pyrust-ml/releases/tag/v0.1.1)
+includes the native addon. Run `npm run test:native` after extraction.
+The portable archive runs on Wasm until you build the optional addon.
+
 ## Fit a classifier
 
 Run this in the playground's browser console. From a Node file in the

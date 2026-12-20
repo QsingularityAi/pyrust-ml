@@ -114,7 +114,8 @@ node ml/native_test.mjs
 
 The build expects Node headers under the installation's include/node
 directory. Set NODE_INCLUDE to the directory containing node_api.h if needed.
-The prebuilt pyrust.node in the distribution targets macOS ARM64. The addon
+Only the macOS ARM64 release archive includes a prebuilt pyrust.node.
+The Git checkout and portable packages require a local build for native use. The addon
 uses Node-API, Clang, NEON and libdispatch. Python and Zig are unnecessary
 for this target. The existing Wasm build still uses Zig.
 
@@ -142,7 +143,7 @@ Data-dependent traversal, search and branching also use scalar code.
 | Gradient boosting | Binning, residuals, large node split search and ensemble traversal |
 | Imported XGBoost, LightGBM and CatBoost | Packed tree inference only. Their original engines still train the models |
 | KNeighborsClassifier and KNeighborsRegressor | Validated training copy and parallel top-k search |
-| GaussianNB | Class moments and Gaussian scores |
+| GaussianNB | Class moments and Gaussian scores. ARM64 evaluates both classes in parallel for binary models |
 | KMeans and NearestCentroid | Centroid reductions, assignments, KMeans seeding and separation checks |
 | DBSCAN and AgglomerativeClustering | Radius graph or blocked distances and Prim's single-linkage spanning tree |
 | StandardScaler and PCA | Scaling statistics, centered scatter, scaling and projection. Native Jacobi eigendecomposition up to 512 features, JS for larger matrices |

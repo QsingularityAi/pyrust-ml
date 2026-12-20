@@ -53,3 +53,18 @@ test('on-demand array reflection, mutation, clone and eager fallback', async () 
   assert.equal(eager[4000].buffer, eager[0].buffer)
   assert.equal(structuredClone(await model.transform(q.subarray(1))).length, 4095)
 })
+
+test('GaussianNB replaces fitted parameters and validates new queries', async () => {
+  const {GaussianNB} = await import('pyrust-ml')
+  const model = new GaussianNB()
+  const training = [[0], [1], [8], [9]]
+  await model.fit(training, ['a', 'a', 'b', 'b'])
+  const q = Float32Array.of(0, 9, 1, 8, 9)
+  assert.deepEqual(await model.predict(q), ['a', 'b', 'a', 'b', 'b'])
+  await model.fit(training, ['b', 'b', 'a', 'a'])
+  assert.deepEqual(await model.predict(q), ['b', 'a', 'b', 'a', 'a'])
+  q[4] = Infinity
+  await assert.rejects(model.predict(q), RangeError)
+  await model.fit([[1], [1], [1], [1]], ['b', 'a', 'b', 'a'])
+  assert.deepEqual(await model.predict([[1], [1], [1], [1], [1]]), Array(5).fill('a'))
+})

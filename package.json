@@ -1,6 +1,6 @@
 {
   "name": "pyrust-ml",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Browser and Node.js machine learning with WebAssembly SIMD, WebGPU and optional Apple Silicon acceleration",
   "type": "module",

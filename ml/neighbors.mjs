@@ -129,12 +129,9 @@ export class GaussianNB extends Model {
     }
     for(let j=0;j<k*d;j++) variance[j]=variance[j]/counts[Math.floor(j/d)]+1e-9
     this.prior_=Float64Array.from(counts,c=>Math.log(c/n))
-    return this
-  }
-  async predict(X) {
-    const {x,n,d}=this.query(X)
-    const k=this.classes_.length
-    const params=new Float32Array(k+2*k*d)
+    // Pack the fitted log constants, means and half-precisions once.
+    // Refit replaces the entire buffer so in-flight queries keep their snapshot.
+    const params=this.params_=new Float32Array(k+2*k*d)
     params.set(this.theta_,k)
     for(let c=0;c<k;c++) {
       let base=this.prior_[c]
@@ -145,6 +142,12 @@ export class GaussianNB extends Model {
       }
       params[c]=base
     }
+    return this
+  }
+  async predict(X) {
+    // The addon validates every feature with SIMD before scoring.
+    const {x,n,d}=this.query(X,this.backend_!=='native')
+    const k=this.classes_.length, params=this.params_
     let ids
     if(this.backend_==='native') ids=native('bayes',x,d,params,k)
     else if(this.backend_==='gpu') {

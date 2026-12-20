@@ -140,6 +140,30 @@ static napi_value jacobi(napi_env env,napi_value *args,size_t d) {
     return NULL;
 }
 
+// Binary GaussianNB. Keep one class per NEON lane and four independent
+// row accumulators. Each score uses the scalar feature order and doubles.
+static inline __attribute__((always_inline)) size_t bayes_binary(
+        const float *x,const float *p,unsigned *out,size_t n,unsigned d) {
+    const float64x2_t prior=vcvt_f64_f32(vld1_f32(p));
+    const float *mean=p+2,*precision=mean+2*d;
+    size_t i=0;
+    for(;i+4<=n;i+=4,x+=4*d) {
+        float64x2_t score[4]={prior,prior,prior,prior};
+        for(unsigned j=0;j<d;j++) {
+            float64x2_t mu={mean[j],mean[d+j]};
+            float64x2_t factor={precision[j],precision[d+j]};
+            #pragma clang loop unroll(full)
+            for(unsigned r=0;r<4;r++) {
+                float64x2_t a=vdupq_n_f64(x[r*d+j])-mu;
+                score[r]-=a*a*factor;
+            }
+        }
+        // Equal scores retain the first class, just like the scalar path.
+        for(unsigned r=0;r<4;r++) out[i+r]=score[r][1]>score[r][0];
+    }
+    return i;
+}
+
 static napi_value execute(napi_env env,napi_callback_info info) {
     napi_value args[7];
     size_t argc=7;
@@ -359,7 +383,13 @@ static napi_value execute(napi_env env,napi_callback_info info) {
         VIEW(3,float,float32_array,p,np);
         REQUIRE(k && np==k+2*kd);
         OUTPUT(unsigned,uint32_array,n);
-        for(size_t i=0;i<n;i++) {
+        size_t start=0;
+        if(k==2) {
+            if(d==8) start=bayes_binary(x,p,out,n,8);
+            else if(d==16) start=bayes_binary(x,p,out,n,16);
+            else start=bayes_binary(x,p,out,n,d);
+        }
+        for(size_t i=start;i<n;i++) {
             double best=-INFINITY;
             out[i]=0;
             for(unsigned c=0;c<k;c++) {

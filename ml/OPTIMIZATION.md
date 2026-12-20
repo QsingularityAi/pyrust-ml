@@ -143,3 +143,14 @@ The Wasm scaler computes one double-precision reciprocal per feature for
 16-column input. It multiplies centered doubles before float32 conversion.
 This can round differently from division for values near a float32 midpoint.
 The parity test compares every output byte for the release fixture.
+
+## GaussianNB prediction on ARM64
+
+Fit packs the class log constants, means and half inverse variances once.
+A refit creates a new parameter buffer. The input is validated by the
+native SIMD pass before scoring. Each NEON lane holds one class score
+for binary models, and the loop handles four independent query rows at
+a time. The scoring kernel keeps the existing float32 parameters and
+accumulates each score in double precision in feature order. Equal scores
+choose the first class. Multiclass predictions and leftover rows use
+the scalar loop. No predicted labels are cached.
